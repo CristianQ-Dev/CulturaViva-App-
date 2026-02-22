@@ -1,0 +1,67 @@
+/* ===============================
+   SIDEBAR CONFIG
+================================= */
+
+.sidebar {
+  position: fixed;
+  top: 70px; /* debajo del navbar */
+  left: 0;
+  width: 240px;
+  height: calc(100vh - 70px);
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 20px;
+  overflow-y: auto;
+  border-right: 1px solid var(--card-border);
+  transition: all 0.3s ease;
+  z-index: 998; /* Navbar está arriba */
+}
+
+.sidebar-title {
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar-menu li {
+  margin: 10px 0;
+}
+
+.sidebar-menu li a {
+  text-decoration: none;
+  color: var(--text);
+  padding: 10px;
+  display: block;
+  border-radius: 10px;
+}
+
+.sidebar-menu li a:hover {
+  background: var(--hover);
+}
+
+/* OCULTAR SIDEBAR EN TABLET / CELULAR */
+@media (max-width: 992px) {
+  .sidebar {
+    left: -260px; /* lo escondemos */
+  }
+}
+
+/* ===============================
+   MAIN CONTENT ADAPTADO AL SIDEBAR
+================================= */
+
+.main-content {
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+/* en pantallas grandes el contenido se desplaza */
+@media (min-width: 992px) {
+  .main-content {
+    margin-left: 240px;
+  }
+}

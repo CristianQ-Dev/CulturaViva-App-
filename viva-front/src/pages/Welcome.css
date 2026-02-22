@@ -1,0 +1,47 @@
+.welcome-container {
+  display: flex;
+  align-items: center;
+  min-height: 80vh;
+  gap: 40px;
+}
+
+.welcome-left {
+  flex: 1;
+}
+
+.welcome-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+}
+
+.welcome-title span {
+  color: var(--primary);
+}
+
+.welcome-text {
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-top: 10px;
+  max-width: 500px;
+}
+
+.welcome-buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 12px;
+}
+
+.welcome-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.welcome-hero {
+  width: 90%;
+  height: 380px;
+  background-image: url("https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?q=80&w=1600&auto=format&fit=crop");
+  background-size: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
