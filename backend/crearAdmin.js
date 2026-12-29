@@ -11,15 +11,30 @@ const pool = new Pool({
 });
 
 const crear = async () => {
+    const nombre = process.env.ADMIN_NOMBRE || 'Administrador';
+    const email = process.env.ADMIN_EMAIL;
+    const password = process.env.ADMIN_PASSWORD;
+    const ciudad = process.env.ADMIN_CIUDAD || 'Cali';
+    const fechaNacimiento = process.env.ADMIN_FECHA_NACIMIENTO || '1990-01-01';
+
+    if (!email || !password) {
+        console.error('❌ Define ADMIN_EMAIL y ADMIN_PASSWORD en backend/.env antes de ejecutar este script.');
+        process.exit(1);
+    }
+
+    if (password.length < 8) {
+        console.error('❌ ADMIN_PASSWORD debe tener al menos 8 caracteres.');
+        process.exit(1);
+    }
+
     try {
-        const password = "admin1234"; // Contraseña del admin
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const result = await pool.query(
             `INSERT INTO culturaviva.Usuario (nombre, email, contrasena, ciudad, fecha_nacimiento, rol)
-             VALUES ('Cristian', 'cristian@gmail.com', $1, 'Cali', '1990-01-01', 'admin')
-             RETURNING *`,
-            [hashedPassword]
+             VALUES ($1, $2, $3, $4, $5, 'admin')
+             RETURNING usuario_id, nombre, email, rol`,
+            [nombre, email, hashedPassword, ciudad, fechaNacimiento]
         );
 
         console.log("✅ Usuario administrador creado exitosamente:");
