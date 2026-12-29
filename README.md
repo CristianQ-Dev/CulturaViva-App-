@@ -2,6 +2,16 @@
 
 Plataforma fullstack para la gestión y notificación de eventos culturales en tu ciudad. Permite explorar eventos, inscribirse como asistente, comentar y valorar, y ofrece paneles de administración para usuarios, lugares, categorías y organizadores.
 
+## Capturas
+
+### Bienvenida
+
+![Pantalla de bienvenida de Cultura Viva](docs/capturas/welcome.png)
+
+### Inicio de sesión
+
+![Pantalla de inicio de sesión](docs/capturas/login.png)
+
 ## Tecnologías
 
 | Capa | Tecnologías |
@@ -64,7 +74,7 @@ npm install
 npm start              # http://localhost:4000
 ```
 
-Para crear un usuario administrador inicial:
+Para crear un usuario administrador inicial, define `ADMIN_EMAIL` y `ADMIN_PASSWORD` (mínimo 8 caracteres) en `backend/.env` y ejecuta:
 
 ```bash
 node crearAdmin.js
@@ -94,6 +104,11 @@ Los archivos `.env` **no se versionan**. Usa los archivos `.env.example` como pl
 | `DB_PASSWORD` | Contraseña de PostgreSQL |
 | `DB_PORT` | Puerto de PostgreSQL |
 | `JWT_SECRET` | Clave secreta para firmar los tokens JWT |
+| `ADMIN_NOMBRE` | Nombre del administrador inicial (opcional) |
+| `ADMIN_EMAIL` | Correo del administrador inicial (`crearAdmin.js`) |
+| `ADMIN_PASSWORD` | Contraseña del administrador inicial (mínimo 8 caracteres) |
+| `ADMIN_CIUDAD` | Ciudad del administrador inicial (opcional) |
+| `ADMIN_FECHA_NACIMIENTO` | Fecha de nacimiento `YYYY-MM-DD` (opcional) |
 
 ### Frontend (`viva-front/.env`)
 
